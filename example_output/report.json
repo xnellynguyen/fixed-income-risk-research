@@ -1,0 +1,1484 @@
+{
+  "metadata": {
+    "data_type": "hypothetical",
+    "currency": "USD",
+    "rates": "decimal nominal annual YTM",
+    "dv01_units": "USD per basis point; signed by position",
+    "valuation": "immediately after coupon, zero accrued interest",
+    "scenario_error": "approximation minus full model repricing",
+    "hedge": "hypothetical 10Y 4.5% semiannual cash bond at 4.5% YTM; no funding leg",
+    "scenario_mapping": "linear interpolation of YTM shock by bond maturity; flat endpoints"
+  },
+  "input_positions": [
+    {
+      "name": "Bond A - 2Y",
+      "bond": {
+        "face_value": 1000.0,
+        "coupon_rate": 0.035,
+        "maturity_years": 2.0,
+        "frequency": 2
+      },
+      "yield_rate": 0.042,
+      "quantity": 10000.0
+    },
+    {
+      "name": "Bond B - 5Y",
+      "bond": {
+        "face_value": 1000.0,
+        "coupon_rate": 0.04,
+        "maturity_years": 5.0,
+        "frequency": 1
+      },
+      "yield_rate": 0.043,
+      "quantity": 15000.0
+    },
+    {
+      "name": "Bond C - 10Y",
+      "bond": {
+        "face_value": 1000.0,
+        "coupon_rate": 0.045,
+        "maturity_years": 10.0,
+        "frequency": 2
+      },
+      "yield_rate": 0.045,
+      "quantity": 20000.0
+    },
+    {
+      "name": "Bond D - 30Y",
+      "bond": {
+        "face_value": 1000.0,
+        "coupon_rate": 0.05,
+        "maturity_years": 30.0,
+        "frequency": 2
+      },
+      "yield_rate": 0.047,
+      "quantity": 5000.0
+    }
+  ],
+  "input_scenarios": [
+    {
+      "name": "No change",
+      "nodes": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Parallel rally -100 bp",
+      "nodes": [
+        [
+          2,
+          -100
+        ]
+      ]
+    },
+    {
+      "name": "Parallel selloff +25 bp",
+      "nodes": [
+        [
+          2,
+          25
+        ]
+      ]
+    },
+    {
+      "name": "Parallel selloff +100 bp",
+      "nodes": [
+        [
+          2,
+          100
+        ]
+      ]
+    },
+    {
+      "name": "Large stress +250 bp",
+      "nodes": [
+        [
+          2,
+          250
+        ]
+      ]
+    },
+    {
+      "name": "Hypothetical Fed easing / steepening",
+      "nodes": [
+        [
+          2,
+          -50
+        ],
+        [
+          5,
+          -35
+        ],
+        [
+          10,
+          -15
+        ],
+        [
+          30,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Hypothetical Fed tightening / flattening",
+      "nodes": [
+        [
+          2,
+          50
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          30,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Opposing-end twist",
+      "nodes": [
+        [
+          2,
+          50
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          10,
+          -25
+        ],
+        [
+          30,
+          -50
+        ]
+      ]
+    }
+  ],
+  "portfolio_before": {
+    "net_market_value": 49908346.87409195,
+    "gross_market_value": 49908346.87409195,
+    "net_notional": 50000000.0,
+    "dv01_analytical": 32689.849298761994,
+    "dv01_central": 32689.860749941887,
+    "dv01_up": 32670.646316568083,
+    "dollar_duration": 326898492.98761994,
+    "dollar_convexity": 3842885330.4570446,
+    "modified_duration": 6.549976375941978,
+    "macaulay_duration": 6.725414472846469,
+    "convexity": 76.9988503155959
+  },
+  "portfolio_after": {
+    "net_market_value": 8953149.810727034,
+    "gross_market_value": 90863543.93745686,
+    "net_notional": 9044802.936635114,
+    "dv01_analytical": 1.5916157281026244e-12,
+    "dv01_central": 0.006057876266822859,
+    "dv01_up": -3.60260168125933,
+    "dollar_duration": -5.960464477539063e-08,
+    "dollar_convexity": 721730848.9304506,
+    "modified_duration": -6.6573938820923715e-15,
+    "macaulay_duration": 0.156437603818527,
+    "convexity": 80.61194821801412
+  },
+  "position_risks_before": [
+    {
+      "name": "Bond A - 2Y",
+      "maturity_years": 2.0,
+      "frequency": 2,
+      "yield_rate": 0.042,
+      "quantity": 10000.0,
+      "notional": 10000000.0,
+      "unit_price": 986.70522751994,
+      "market_value": 9867052.2751994,
+      "macaulay_duration": 1.948597894770449,
+      "modified_duration": 1.908518995857443,
+      "convexity": 4.632353235972071,
+      "dv01_analytical": 1883.1456700336455,
+      "dv01_central": 1883.1456923186352,
+      "dv01_up": 1882.9171539630352,
+      "dollar_duration": 18831456.700336456,
+      "dollar_convexity": 45707671.53652553
+    },
+    {
+      "name": "Bond B - 5Y",
+      "maturity_years": 5.0,
+      "frequency": 1,
+      "yield_rate": 0.043,
+      "quantity": 15000.0,
+      "notional": 15000000.0,
+      "unit_price": 986.756345900397,
+      "market_value": 14801345.188505955,
+      "macaulay_duration": 4.627039312353464,
+      "modified_duration": 4.436279302352315,
+      "convexity": 24.848866612128763,
+      "dv01_analytical": 6566.290130674099,
+      "dv01_central": 6566.290536591168,
+      "dv01_up": 6564.451553252866,
+      "dollar_duration": 65662901.306740984,
+      "dollar_convexity": 367796652.2692584
+    },
+    {
+      "name": "Bond C - 10Y",
+      "maturity_years": 10.0,
+      "frequency": 2,
+      "yield_rate": 0.045,
+      "quantity": 20000.0,
+      "notional": 20000000.0,
+      "unit_price": 1000.0000000000006,
+      "market_value": 20000000.00000001,
+      "macaulay_duration": 8.161447949150189,
+      "modified_duration": 7.98185618498796,
+      "convexity": 76.20899678977537,
+      "dv01_analytical": 15963.712369975929,
+      "dv01_central": 15963.715003733796,
+      "dv01_up": 15956.094103366922,
+      "dollar_duration": 159637123.69975927,
+      "dollar_convexity": 1524179935.7955081
+    },
+    {
+      "name": "Bond D - 30Y",
+      "maturity_years": 30.0,
+      "frequency": 2,
+      "yield_rate": 0.047,
+      "quantity": 5000.0,
+      "notional": 5000000.0,
+      "unit_price": 1047.9898820773167,
+      "market_value": 5239949.410386584,
+      "macaulay_duration": 16.16657517302861,
+      "modified_duration": 15.795383657087061,
+      "convexity": 363.59150091779117,
+      "dv01_analytical": 8276.701128078323,
+      "dv01_central": 8276.709517298286,
+      "dv01_up": 8267.183505985258,
+      "dollar_duration": 82767011.28078322,
+      "dollar_convexity": 1905201070.8557527
+    }
+  ],
+  "position_risks_after": [
+    {
+      "name": "Bond A - 2Y",
+      "maturity_years": 2.0,
+      "frequency": 2,
+      "yield_rate": 0.042,
+      "quantity": 10000.0,
+      "notional": 10000000.0,
+      "unit_price": 986.70522751994,
+      "market_value": 9867052.2751994,
+      "macaulay_duration": 1.948597894770449,
+      "modified_duration": 1.908518995857443,
+      "convexity": 4.632353235972071,
+      "dv01_analytical": 1883.1456700336455,
+      "dv01_central": 1883.1456923186352,
+      "dv01_up": 1882.9171539630352,
+      "dollar_duration": 18831456.700336456,
+      "dollar_convexity": 45707671.53652553
+    },
+    {
+      "name": "Bond B - 5Y",
+      "maturity_years": 5.0,
+      "frequency": 1,
+      "yield_rate": 0.043,
+      "quantity": 15000.0,
+      "notional": 15000000.0,
+      "unit_price": 986.756345900397,
+      "market_value": 14801345.188505955,
+      "macaulay_duration": 4.627039312353464,
+      "modified_duration": 4.436279302352315,
+      "convexity": 24.848866612128763,
+      "dv01_analytical": 6566.290130674099,
+      "dv01_central": 6566.290536591168,
+      "dv01_up": 6564.451553252866,
+      "dollar_duration": 65662901.306740984,
+      "dollar_convexity": 367796652.2692584
+    },
+    {
+      "name": "Bond C - 10Y",
+      "maturity_years": 10.0,
+      "frequency": 2,
+      "yield_rate": 0.045,
+      "quantity": 20000.0,
+      "notional": 20000000.0,
+      "unit_price": 1000.0000000000006,
+      "market_value": 20000000.00000001,
+      "macaulay_duration": 8.161447949150189,
+      "modified_duration": 7.98185618498796,
+      "convexity": 76.20899678977537,
+      "dv01_analytical": 15963.712369975929,
+      "dv01_central": 15963.715003733796,
+      "dv01_up": 15956.094103366922,
+      "dollar_duration": 159637123.69975927,
+      "dollar_convexity": 1524179935.7955081
+    },
+    {
+      "name": "Bond D - 30Y",
+      "maturity_years": 30.0,
+      "frequency": 2,
+      "yield_rate": 0.047,
+      "quantity": 5000.0,
+      "notional": 5000000.0,
+      "unit_price": 1047.9898820773167,
+      "market_value": 5239949.410386584,
+      "macaulay_duration": 16.16657517302861,
+      "modified_duration": 15.795383657087061,
+      "convexity": 363.59150091779117,
+      "dv01_analytical": 8276.701128078323,
+      "dv01_central": 8276.709517298286,
+      "dv01_up": 8267.183505985258,
+      "dollar_duration": 82767011.28078322,
+      "dollar_convexity": 1905201070.8557527
+    },
+    {
+      "name": "DV01 hedge",
+      "maturity_years": 10,
+      "frequency": 2,
+      "yield_rate": 0.045,
+      "quantity": -40955.19706336489,
+      "notional": -40955197.063364886,
+      "unit_price": 1000.0000000000006,
+      "market_value": -40955197.063364916,
+      "macaulay_duration": 8.161447949150189,
+      "modified_duration": 7.98185618498796,
+      "convexity": 76.20899678977537,
+      "dv01_analytical": -32689.849298761994,
+      "dv01_central": -32689.85469206562,
+      "dv01_up": -32674.24891824934,
+      "dollar_duration": -326898492.98762,
+      "dollar_convexity": -3121154481.526594
+    }
+  ],
+  "maturity_dv01_before": {
+    "2Y": 1883.1456700336455,
+    "5Y": 6566.290130674099,
+    "10Y": 15963.712369975929,
+    "30Y": 8276.701128078323
+  },
+  "maturity_dv01_after": {
+    "2Y": 1883.1456700336455,
+    "5Y": 6566.290130674099,
+    "10Y": -16726.136928786065,
+    "30Y": 8276.701128078323
+  },
+  "hedge": {
+    "position": {
+      "name": "DV01 hedge",
+      "bond": {
+        "face_value": 1000,
+        "coupon_rate": 0.045,
+        "maturity_years": 10,
+        "frequency": 2
+      },
+      "yield_rate": 0.045,
+      "quantity": -40955.19706336489
+    },
+    "portfolio_dv01_before": 32689.849298761994,
+    "target_dv01": 0.0,
+    "hedge_unit_dv01": 0.7981856184987964,
+    "exact_quantity": -40955.19706336489,
+    "executed_quantity": -40955.19706336489,
+    "residual_dv01": 0.0,
+    "lot_size": null
+  },
+  "scenarios_before": [
+    {
+      "scenario": "No change",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 0,
+          "new_yield": 0.042,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9867052.2751994,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 0,
+          "new_yield": 0.043,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14801345.188505955,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 0,
+          "new_yield": 0.045,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20000000.00000001,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 0,
+          "new_yield": 0.047,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5239949.410386584,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 49908346.87409195,
+        "full_repricing_pnl": 0.0,
+        "linear_pnl": 0.0,
+        "duration_convexity_pnl": 0.0,
+        "linear_error": 0.0,
+        "duration_convexity_error": 0.0
+      }
+    },
+    {
+      "scenario": "Parallel rally -100 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": -100,
+          "new_yield": 0.032,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 10057674.703358581,
+          "full_repricing_pnl": 190622.4281591824,
+          "linear_pnl": 188314.56700336453,
+          "duration_convexity_pnl": 190599.9505801908,
+          "linear_error": -2307.8611558178673,
+          "duration_convexity_error": -22.477578991587507
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": -100,
+          "new_yield": 0.032999999999999995,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 15476777.807484612,
+          "full_repricing_pnl": 675432.6189786559,
+          "linear_pnl": 656629.0130674099,
+          "duration_convexity_pnl": 675018.8456808728,
+          "linear_error": -18803.605911246035,
+          "duration_convexity_error": -413.77329778310377
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -100,
+          "new_yield": 0.034999999999999996,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 21675288.130474996,
+          "full_repricing_pnl": 1675288.1304749849,
+          "linear_pnl": 1596371.236997593,
+          "duration_convexity_pnl": 1672580.2337873683,
+          "linear_error": -78916.89347739192,
+          "duration_convexity_error": -2707.896687616594
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": -100,
+          "new_yield": 0.037,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 6171899.8373242365,
+          "full_repricing_pnl": 931950.4269376535,
+          "linear_pnl": 827670.1128078324,
+          "duration_convexity_pnl": 922930.16635062,
+          "linear_error": -104280.31412982102,
+          "duration_convexity_error": -9020.260587033466
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 53381640.47864243,
+        "full_repricing_pnl": 3473293.6045504767,
+        "linear_pnl": 3268984.9298762,
+        "duration_convexity_pnl": 3461129.1963990517,
+        "linear_error": -204308.67467427684,
+        "duration_convexity_error": -12164.408151424752
+      }
+    },
+    {
+      "scenario": "Parallel selloff +25 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 25,
+          "new_yield": 0.044500000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9820116.122452337,
+          "full_repricing_pnl": -46936.15274706303,
+          "linear_pnl": -47078.64175084113,
+          "duration_convexity_pnl": -46935.805277289495,
+          "linear_error": -142.4890037781006,
+          "duration_convexity_error": 0.3474697735364316
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 25,
+          "new_yield": 0.0455,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14638330.98734675,
+          "full_repricing_pnl": -163014.20115920508,
+          "linear_pnl": -164157.25326685247,
+          "duration_convexity_pnl": -163007.88872851105,
+          "linear_error": -1143.0521076473815,
+          "duration_convexity_error": 6.312430694029899
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 25,
+          "new_yield": 0.0475,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 19605629.38185583,
+          "full_repricing_pnl": -394370.6181441803,
+          "linear_pnl": -399092.80924939824,
+          "duration_convexity_pnl": -394329.7469500372,
+          "linear_error": -4722.191105217964,
+          "duration_convexity_error": 40.871194143081084
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 25,
+          "new_yield": 0.0495,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5038856.840539928,
+          "full_repricing_pnl": -201092.56984665536,
+          "linear_pnl": -206917.5282019581,
+          "duration_convexity_pnl": -200963.77485553388,
+          "linear_error": -5824.958355302748,
+          "duration_convexity_error": 128.79499112148187
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 49102933.33219484,
+        "full_repricing_pnl": -805413.5418971038,
+        "linear_pnl": -817246.23246905,
+        "duration_convexity_pnl": -805237.2158113716,
+        "linear_error": -11832.690571946194,
+        "duration_convexity_error": 176.3260857321293
+      }
+    },
+    {
+      "scenario": "Parallel selloff +100 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 100,
+          "new_yield": 0.052000000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9681000.99518519,
+          "full_repricing_pnl": -186051.28001420895,
+          "linear_pnl": -188314.56700336453,
+          "duration_convexity_pnl": -186029.18342653825,
+          "linear_error": -2263.2869891555747,
+          "duration_convexity_error": 22.09658767070505
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 100,
+          "new_yield": 0.053,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14162707.68106969,
+          "full_repricing_pnl": -638637.507436265,
+          "linear_pnl": -656629.0130674099,
+          "duration_convexity_pnl": -638239.1804539469,
+          "linear_error": -17991.505631144857,
+          "duration_convexity_error": 398.32698231807444
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 100,
+          "new_yield": 0.055,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 18477274.786622416,
+          "full_repricing_pnl": -1522725.2133775938,
+          "linear_pnl": -1596371.236997593,
+          "duration_convexity_pnl": -1520162.2402078174,
+          "linear_error": -73646.02361999918,
+          "duration_convexity_error": 2562.973169776378
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 100,
+          "new_yield": 0.057,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 4499710.727285148,
+          "full_repricing_pnl": -740238.6831014354,
+          "linear_pnl": -827670.1128078324,
+          "duration_convexity_pnl": -732410.0592650448,
+          "linear_error": -87431.429706397,
+          "duration_convexity_error": 7828.623836390674
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 46820694.19016244,
+        "full_repricing_pnl": -3087652.683929503,
+        "linear_pnl": -3268984.9298762,
+        "duration_convexity_pnl": -3076840.663353347,
+        "linear_error": -181332.2459466966,
+        "duration_convexity_error": 10812.020576155832
+      }
+    },
+    {
+      "scenario": "Large stress +250 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 250,
+          "new_yield": 0.067,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9410208.590583788,
+          "full_repricing_pnl": -456843.6846156123,
+          "linear_pnl": -470786.41750841134,
+          "duration_convexity_pnl": -456502.7701532471,
+          "linear_error": -13942.732892799017,
+          "duration_convexity_error": 340.91446236521006
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 250,
+          "new_yield": 0.068,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 13268655.80467156,
+          "full_repricing_pnl": -1532689.3838343956,
+          "linear_pnl": -1641572.5326685247,
+          "duration_convexity_pnl": -1526636.0788343814,
+          "linear_error": -108883.1488341291,
+          "duration_convexity_error": 6053.3050000141375
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 250,
+          "new_yield": 0.07,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 16446899.174511949,
+          "full_repricing_pnl": -3553100.8254880635,
+          "linear_pnl": -3990928.092493982,
+          "duration_convexity_pnl": -3514621.862557886,
+          "linear_error": -437827.26700591855,
+          "duration_convexity_error": 38478.96293017734
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 250,
+          "new_yield": 0.07200000000000001,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 3655232.240406794,
+          "full_repricing_pnl": -1584717.1699797895,
+          "linear_pnl": -2069175.2820195807,
+          "duration_convexity_pnl": -1473799.947377158,
+          "linear_error": -484458.1120397912,
+          "duration_convexity_error": 110917.22260263143
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 42780995.81017409,
+        "full_repricing_pnl": -7127351.063917861,
+        "linear_pnl": -8172462.324690498,
+        "duration_convexity_pnl": -6971560.658922673,
+        "linear_error": -1045111.2607726378,
+        "duration_convexity_error": 155790.40499518812
+      }
+    },
+    {
+      "scenario": "Hypothetical Fed easing / steepening",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": -50,
+          "new_yield": 0.037000000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9961783.702246482,
+          "full_repricing_pnl": 94731.42704708152,
+          "linear_pnl": 94157.28350168226,
+          "duration_convexity_pnl": 94728.62939588884,
+          "linear_error": -574.1435453992599,
+          "duration_convexity_error": -2.797651192682679
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": -35.0,
+          "new_yield": 0.03949999999999999,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 15033435.61785468,
+          "full_repricing_pnl": 232090.42934872513,
+          "linear_pnl": 229820.15457359343,
+          "duration_convexity_pnl": 232072.90906874265,
+          "linear_error": -2270.274775131693,
+          "duration_convexity_error": -17.520279982476495
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -15.0,
+          "new_yield": 0.0435,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20241179.313709162,
+          "full_repricing_pnl": 241179.31370914902,
+          "linear_pnl": 239455.6855496389,
+          "duration_convexity_pnl": 241170.38797740886,
+          "linear_error": -1723.6281595101173,
+          "duration_convexity_error": -8.925731740164338
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 5.0,
+          "new_yield": 0.0475,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5198803.009929629,
+          "full_repricing_pnl": -41146.4004569541,
+          "linear_pnl": -41383.50564039161,
+          "duration_convexity_pnl": -41145.355506534645,
+          "linear_error": -237.10518343751028,
+          "duration_convexity_error": 1.0449504194548354
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 50435201.64373995,
+        "full_repricing_pnl": 526854.7696480015,
+        "linear_pnl": 522049.617984523,
+        "duration_convexity_pnl": 526826.5709355057,
+        "linear_error": -4805.15166347858,
+        "duration_convexity_error": -28.198712495868676
+      }
+    },
+    {
+      "scenario": "Hypothetical Fed tightening / flattening",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 50,
+          "new_yield": 0.047,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9773463.563751658,
+          "full_repricing_pnl": -93588.71144774184,
+          "linear_pnl": -94157.28350168226,
+          "duration_convexity_pnl": -93585.93760747569,
+          "linear_error": -568.5720539404283,
+          "duration_convexity_error": 2.773840266148909
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 35.0,
+          "new_yield": 0.0465,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14573760.499883214,
+          "full_repricing_pnl": -227584.68862274184,
+          "linear_pnl": -229820.15457359343,
+          "duration_convexity_pnl": -227567.40007844425,
+          "linear_error": -2235.4659508515906,
+          "duration_convexity_error": 17.288544297596673
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 15.0,
+          "new_yield": 0.0465,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 19762250.1644805,
+          "full_repricing_pnl": -237749.8355195121,
+          "linear_pnl": -239455.6855496389,
+          "duration_convexity_pnl": -237740.98312186898,
+          "linear_error": -1705.8500301268068,
+          "duration_convexity_error": 8.852397643117001
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 5.0,
+          "new_yield": 0.0475,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5198803.009929629,
+          "full_repricing_pnl": -41146.4004569541,
+          "linear_pnl": -41383.50564039161,
+          "duration_convexity_pnl": -41145.355506534645,
+          "linear_error": -237.10518343751028,
+          "duration_convexity_error": 1.0449504194548354
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 49308277.238045,
+        "full_repricing_pnl": -600069.6360469499,
+        "linear_pnl": -604816.6292653062,
+        "duration_convexity_pnl": -600039.6763143236,
+        "linear_error": -4746.993218356336,
+        "duration_convexity_error": 29.959732626317418
+      }
+    },
+    {
+      "scenario": "Opposing-end twist",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 50,
+          "new_yield": 0.047,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9773463.563751658,
+          "full_repricing_pnl": -93588.71144774184,
+          "linear_pnl": -94157.28350168226,
+          "duration_convexity_pnl": -93585.93760747569,
+          "linear_error": -568.5720539404283,
+          "duration_convexity_error": 2.773840266148909
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 25.0,
+          "new_yield": 0.0455,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14638330.98734675,
+          "full_repricing_pnl": -163014.20115920508,
+          "linear_pnl": -164157.25326685247,
+          "duration_convexity_pnl": -163007.88872851105,
+          "linear_error": -1143.0521076473815,
+          "duration_convexity_error": 6.312430694029899
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -25.0,
+          "new_yield": 0.042499999999999996,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20403897.30860298,
+          "full_repricing_pnl": 403897.30860296823,
+          "linear_pnl": 399092.80924939824,
+          "duration_convexity_pnl": 403855.8715487592,
+          "linear_error": -4804.4993535699905,
+          "duration_convexity_error": -41.43705420900369
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": -50.0,
+          "new_yield": 0.042,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5678686.385870245,
+          "full_repricing_pnl": 438736.9754836618,
+          "linear_pnl": 413835.0564039162,
+          "duration_convexity_pnl": 437650.0697896131,
+          "linear_error": -24901.919079745596,
+          "duration_convexity_error": -1086.9056940487353
+        }
+      ],
+      "totals": {
+        "base_market_value": 49908346.87409195,
+        "shocked_market_value": 50494378.245571636,
+        "full_repricing_pnl": 586031.3714796831,
+        "linear_pnl": 554613.3288847797,
+        "duration_convexity_pnl": 584912.1150023856,
+        "linear_error": -31418.042594903396,
+        "duration_convexity_error": -1119.2564772975602
+      }
+    }
+  ],
+  "scenarios_after": [
+    {
+      "scenario": "No change",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 0,
+          "new_yield": 0.042,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9867052.2751994,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 0,
+          "new_yield": 0.043,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14801345.188505955,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 0,
+          "new_yield": 0.045,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20000000.00000001,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 0,
+          "new_yield": 0.047,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5239949.410386584,
+          "full_repricing_pnl": 0.0,
+          "linear_pnl": 0.0,
+          "duration_convexity_pnl": 0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": 0,
+          "new_yield": 0.045,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -40955197.063364916,
+          "full_repricing_pnl": -0.0,
+          "linear_pnl": -0.0,
+          "duration_convexity_pnl": -0.0,
+          "linear_error": 0.0,
+          "duration_convexity_error": 0.0
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8953149.810727034,
+        "full_repricing_pnl": 0.0,
+        "linear_pnl": 0.0,
+        "duration_convexity_pnl": 0.0,
+        "linear_error": 0.0,
+        "duration_convexity_error": 0.0
+      }
+    },
+    {
+      "scenario": "Parallel rally -100 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": -100,
+          "new_yield": 0.032,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 10057674.703358581,
+          "full_repricing_pnl": 190622.4281591824,
+          "linear_pnl": 188314.56700336453,
+          "duration_convexity_pnl": 190599.9505801908,
+          "linear_error": -2307.8611558178673,
+          "duration_convexity_error": -22.477578991587507
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": -100,
+          "new_yield": 0.032999999999999995,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 15476777.807484612,
+          "full_repricing_pnl": 675432.6189786559,
+          "linear_pnl": 656629.0130674099,
+          "duration_convexity_pnl": 675018.8456808728,
+          "linear_error": -18803.605911246035,
+          "duration_convexity_error": -413.77329778310377
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -100,
+          "new_yield": 0.034999999999999996,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 21675288.130474996,
+          "full_repricing_pnl": 1675288.1304749849,
+          "linear_pnl": 1596371.236997593,
+          "duration_convexity_pnl": 1672580.2337873683,
+          "linear_error": -78916.89347739192,
+          "duration_convexity_error": -2707.896687616594
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": -100,
+          "new_yield": 0.037,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 6171899.8373242365,
+          "full_repricing_pnl": 931950.4269376535,
+          "linear_pnl": 827670.1128078324,
+          "duration_convexity_pnl": 922930.16635062,
+          "linear_error": -104280.31412982102,
+          "duration_convexity_error": -9020.260587033466
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": -100,
+          "new_yield": 0.034999999999999996,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -44385784.83944087,
+          "full_repricing_pnl": -3430587.776075958,
+          "linear_pnl": -3268984.9298761995,
+          "duration_convexity_pnl": -3425042.653952529,
+          "linear_error": 161602.84619975835,
+          "duration_convexity_error": 5545.12212342862
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8995855.63920156,
+        "full_repricing_pnl": 42705.828474518814,
+        "linear_pnl": 3.2014213502407074e-10,
+        "duration_convexity_pnl": 36086.54244652268,
+        "linear_error": -42705.828474518494,
+        "duration_convexity_error": -6619.286027996131
+      }
+    },
+    {
+      "scenario": "Parallel selloff +25 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 25,
+          "new_yield": 0.044500000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9820116.122452337,
+          "full_repricing_pnl": -46936.15274706303,
+          "linear_pnl": -47078.64175084113,
+          "duration_convexity_pnl": -46935.805277289495,
+          "linear_error": -142.4890037781006,
+          "duration_convexity_error": 0.3474697735364316
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 25,
+          "new_yield": 0.0455,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14638330.98734675,
+          "full_repricing_pnl": -163014.20115920508,
+          "linear_pnl": -164157.25326685247,
+          "duration_convexity_pnl": -163007.88872851105,
+          "linear_error": -1143.0521076473815,
+          "duration_convexity_error": 6.312430694029899
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 25,
+          "new_yield": 0.0475,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 19605629.38185583,
+          "full_repricing_pnl": -394370.6181441803,
+          "linear_pnl": -399092.80924939824,
+          "duration_convexity_pnl": -394329.7469500372,
+          "linear_error": -4722.191105217964,
+          "duration_convexity_error": 40.871194143081084
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 25,
+          "new_yield": 0.0495,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5038856.840539928,
+          "full_repricing_pnl": -201092.56984665536,
+          "linear_pnl": -206917.5282019581,
+          "duration_convexity_pnl": -200963.77485553388,
+          "linear_error": -5824.958355302748,
+          "duration_convexity_error": 128.79499112148187
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": 25,
+          "new_yield": 0.0475,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -40147620.74426012,
+          "full_repricing_pnl": 807576.3191047964,
+          "linear_pnl": 817246.2324690499,
+          "duration_convexity_pnl": 807492.6247142792,
+          "linear_error": 9669.913364253473,
+          "duration_convexity_error": -83.69439051719382
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8955312.587934729,
+        "full_repricing_pnl": 2162.7772076926412,
+        "linear_pnl": -8.003553375601768e-11,
+        "duration_convexity_pnl": 2255.4089029075767,
+        "linear_error": -2162.7772076927213,
+        "duration_convexity_error": 92.63169521493546
+      }
+    },
+    {
+      "scenario": "Parallel selloff +100 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 100,
+          "new_yield": 0.052000000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9681000.99518519,
+          "full_repricing_pnl": -186051.28001420895,
+          "linear_pnl": -188314.56700336453,
+          "duration_convexity_pnl": -186029.18342653825,
+          "linear_error": -2263.2869891555747,
+          "duration_convexity_error": 22.09658767070505
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 100,
+          "new_yield": 0.053,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14162707.68106969,
+          "full_repricing_pnl": -638637.507436265,
+          "linear_pnl": -656629.0130674099,
+          "duration_convexity_pnl": -638239.1804539469,
+          "linear_error": -17991.505631144857,
+          "duration_convexity_error": 398.32698231807444
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 100,
+          "new_yield": 0.055,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 18477274.786622416,
+          "full_repricing_pnl": -1522725.2133775938,
+          "linear_pnl": -1596371.236997593,
+          "duration_convexity_pnl": -1520162.2402078174,
+          "linear_error": -73646.02361999918,
+          "duration_convexity_error": 2562.973169776378
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 100,
+          "new_yield": 0.057,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 4499710.727285148,
+          "full_repricing_pnl": -740238.6831014354,
+          "linear_pnl": -827670.1128078324,
+          "duration_convexity_pnl": -732410.0592650448,
+          "linear_error": -87431.429706397,
+          "duration_convexity_error": 7828.623836390674
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": 100,
+          "new_yield": 0.055,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -37837021.50400323,
+          "full_repricing_pnl": 3118175.559361685,
+          "linear_pnl": 3268984.9298761995,
+          "duration_convexity_pnl": 3112927.2057998697,
+          "linear_error": 150809.3705145144,
+          "duration_convexity_error": -5248.35356181534
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8983672.68615922,
+        "full_repricing_pnl": 30522.8754321819,
+        "linear_pnl": -3.2014213502407074e-10,
+        "duration_convexity_pnl": 36086.54244652239,
+        "linear_error": -30522.87543218222,
+        "duration_convexity_error": 5563.667014340492
+      }
+    },
+    {
+      "scenario": "Large stress +250 bp",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 250,
+          "new_yield": 0.067,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9410208.590583788,
+          "full_repricing_pnl": -456843.6846156123,
+          "linear_pnl": -470786.41750841134,
+          "duration_convexity_pnl": -456502.7701532471,
+          "linear_error": -13942.732892799017,
+          "duration_convexity_error": 340.91446236521006
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 250,
+          "new_yield": 0.068,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 13268655.80467156,
+          "full_repricing_pnl": -1532689.3838343956,
+          "linear_pnl": -1641572.5326685247,
+          "duration_convexity_pnl": -1526636.0788343814,
+          "linear_error": -108883.1488341291,
+          "duration_convexity_error": 6053.3050000141375
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 250,
+          "new_yield": 0.07,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 16446899.174511949,
+          "full_repricing_pnl": -3553100.8254880635,
+          "linear_pnl": -3990928.092493982,
+          "duration_convexity_pnl": -3514621.862557886,
+          "linear_error": -437827.26700591855,
+          "duration_convexity_error": 38478.96293017734
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 250,
+          "new_yield": 0.07200000000000001,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 3655232.240406794,
+          "full_repricing_pnl": -1584717.1699797895,
+          "linear_pnl": -2069175.2820195807,
+          "duration_convexity_pnl": -1473799.947377158,
+          "linear_error": -484458.1120397912,
+          "duration_convexity_error": 110917.22260263143
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": 250,
+          "new_yield": 0.07,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -33679299.838671505,
+          "full_repricing_pnl": 7275897.224693405,
+          "linear_pnl": 8172462.324690498,
+          "duration_convexity_pnl": 7197101.549213438,
+          "linear_error": 896565.099997093,
+          "duration_convexity_error": -78795.67547996715
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 9101695.971502585,
+        "full_repricing_pnl": 148546.16077554453,
+        "linear_pnl": -3.4924596548080444e-10,
+        "duration_convexity_pnl": 225540.8902907655,
+        "linear_error": -148546.16077554488,
+        "duration_convexity_error": 76994.72951522097
+      }
+    },
+    {
+      "scenario": "Hypothetical Fed easing / steepening",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": -50,
+          "new_yield": 0.037000000000000005,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9961783.702246482,
+          "full_repricing_pnl": 94731.42704708152,
+          "linear_pnl": 94157.28350168226,
+          "duration_convexity_pnl": 94728.62939588884,
+          "linear_error": -574.1435453992599,
+          "duration_convexity_error": -2.797651192682679
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": -35.0,
+          "new_yield": 0.03949999999999999,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 15033435.61785468,
+          "full_repricing_pnl": 232090.42934872513,
+          "linear_pnl": 229820.15457359343,
+          "duration_convexity_pnl": 232072.90906874265,
+          "linear_error": -2270.274775131693,
+          "duration_convexity_error": -17.520279982476495
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -15.0,
+          "new_yield": 0.0435,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20241179.313709162,
+          "full_repricing_pnl": 241179.31370914902,
+          "linear_pnl": 239455.6855496389,
+          "duration_convexity_pnl": 241170.38797740886,
+          "linear_error": -1723.6281595101173,
+          "duration_convexity_error": -8.925731740164338
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 5.0,
+          "new_yield": 0.0475,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5198803.009929629,
+          "full_repricing_pnl": -41146.4004569541,
+          "linear_pnl": -41383.50564039161,
+          "duration_convexity_pnl": -41145.355506534645,
+          "linear_error": -237.10518343751028,
+          "duration_convexity_error": 1.0449504194548354
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": -15.0,
+          "new_yield": 0.0435,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -41449074.379393175,
+          "full_repricing_pnl": -493877.316028265,
+          "linear_pnl": -490347.7394814299,
+          "duration_convexity_pnl": -493859.0382731473,
+          "linear_error": 3529.576546835073,
+          "duration_convexity_error": 18.277755117684137
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8986127.264346778,
+        "full_repricing_pnl": 32977.45361973658,
+        "linear_pnl": 31701.878503093074,
+        "duration_convexity_pnl": 32967.5326623584,
+        "linear_error": -1275.5751166435075,
+        "duration_convexity_error": -9.92095737818454
+      }
+    },
+    {
+      "scenario": "Hypothetical Fed tightening / flattening",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 50,
+          "new_yield": 0.047,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9773463.563751658,
+          "full_repricing_pnl": -93588.71144774184,
+          "linear_pnl": -94157.28350168226,
+          "duration_convexity_pnl": -93585.93760747569,
+          "linear_error": -568.5720539404283,
+          "duration_convexity_error": 2.773840266148909
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 35.0,
+          "new_yield": 0.0465,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14573760.499883214,
+          "full_repricing_pnl": -227584.68862274184,
+          "linear_pnl": -229820.15457359343,
+          "duration_convexity_pnl": -227567.40007844425,
+          "linear_error": -2235.4659508515906,
+          "duration_convexity_error": 17.288544297596673
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": 15.0,
+          "new_yield": 0.0465,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 19762250.1644805,
+          "full_repricing_pnl": -237749.8355195121,
+          "linear_pnl": -239455.6855496389,
+          "duration_convexity_pnl": -237740.98312186898,
+          "linear_error": -1705.8500301268068,
+          "duration_convexity_error": 8.852397643117001
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": 5.0,
+          "new_yield": 0.0475,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5198803.009929629,
+          "full_repricing_pnl": -41146.4004569541,
+          "linear_pnl": -41383.50564039161,
+          "duration_convexity_pnl": -41145.355506534645,
+          "linear_error": -237.10518343751028,
+          "duration_convexity_error": 1.0449504194548354
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": 15.0,
+          "new_yield": 0.0465,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -40468342.4950907,
+          "full_repricing_pnl": 486854.5682742103,
+          "linear_pnl": 490347.7394814299,
+          "duration_convexity_pnl": 486836.4406897125,
+          "linear_error": 3493.171207219595,
+          "duration_convexity_error": -18.127584497851785
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8839934.7429543,
+        "full_repricing_pnl": -113215.06777273955,
+        "linear_pnl": -114468.8897838763,
+        "duration_convexity_pnl": -113203.23562461109,
+        "linear_error": -1253.822011136741,
+        "duration_convexity_error": 11.832148128465633
+      }
+    },
+    {
+      "scenario": "Opposing-end twist",
+      "positions": [
+        {
+          "name": "Bond A - 2Y",
+          "shock_bps": 50,
+          "new_yield": 0.047,
+          "base_market_value": 9867052.2751994,
+          "shocked_market_value": 9773463.563751658,
+          "full_repricing_pnl": -93588.71144774184,
+          "linear_pnl": -94157.28350168226,
+          "duration_convexity_pnl": -93585.93760747569,
+          "linear_error": -568.5720539404283,
+          "duration_convexity_error": 2.773840266148909
+        },
+        {
+          "name": "Bond B - 5Y",
+          "shock_bps": 25.0,
+          "new_yield": 0.0455,
+          "base_market_value": 14801345.188505955,
+          "shocked_market_value": 14638330.98734675,
+          "full_repricing_pnl": -163014.20115920508,
+          "linear_pnl": -164157.25326685247,
+          "duration_convexity_pnl": -163007.88872851105,
+          "linear_error": -1143.0521076473815,
+          "duration_convexity_error": 6.312430694029899
+        },
+        {
+          "name": "Bond C - 10Y",
+          "shock_bps": -25.0,
+          "new_yield": 0.042499999999999996,
+          "base_market_value": 20000000.00000001,
+          "shocked_market_value": 20403897.30860298,
+          "full_repricing_pnl": 403897.30860296823,
+          "linear_pnl": 399092.80924939824,
+          "duration_convexity_pnl": 403855.8715487592,
+          "linear_error": -4804.4993535699905,
+          "duration_convexity_error": -41.43705420900369
+        },
+        {
+          "name": "Bond D - 30Y",
+          "shock_bps": -50.0,
+          "new_yield": 0.042,
+          "base_market_value": 5239949.410386584,
+          "shocked_market_value": 5678686.385870245,
+          "full_repricing_pnl": 438736.9754836618,
+          "linear_pnl": 413835.0564039162,
+          "duration_convexity_pnl": 437650.0697896131,
+          "linear_error": -24901.919079745596,
+          "duration_convexity_error": -1086.9056940487353
+        },
+        {
+          "name": "DV01 hedge",
+          "shock_bps": -25.0,
+          "new_yield": 0.042499999999999996,
+          "base_market_value": -40955197.063364916,
+          "shocked_market_value": -41782281.756724775,
+          "full_repricing_pnl": -827084.6933598634,
+          "linear_pnl": -817246.2324690499,
+          "duration_convexity_pnl": -826999.8402238205,
+          "linear_error": 9838.460890813498,
+          "duration_convexity_error": 84.85313604283147
+        }
+      ],
+      "totals": {
+        "base_market_value": 8953149.810727034,
+        "shocked_market_value": 8712096.48884686,
+        "full_repricing_pnl": -241053.32188018024,
+        "linear_pnl": -262632.90358427016,
+        "duration_convexity_pnl": -242087.72522143496,
+        "linear_error": -21579.5817040899,
+        "duration_convexity_error": -1034.4033412547287
+      }
+    }
+  ]
+}

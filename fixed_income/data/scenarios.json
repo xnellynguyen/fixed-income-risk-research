@@ -1,0 +1,14 @@
+{
+  "data_type": "hypothetical",
+  "description": "Invented instantaneous bond-YTM shocks for learning. Not market data, forecasts, or estimated Fed transmission.",
+  "scenarios": [
+    {"name": "No change", "nodes": [[2, 0]]},
+    {"name": "Parallel rally -100 bp", "nodes": [[2, -100]]},
+    {"name": "Parallel selloff +25 bp", "nodes": [[2, 25]]},
+    {"name": "Parallel selloff +100 bp", "nodes": [[2, 100]]},
+    {"name": "Large stress +250 bp", "nodes": [[2, 250]]},
+    {"name": "Hypothetical Fed easing / steepening", "nodes": [[2, -50], [5, -35], [10, -15], [30, 5]]},
+    {"name": "Hypothetical Fed tightening / flattening", "nodes": [[2, 50], [5, 35], [10, 15], [30, 5]]},
+    {"name": "Opposing-end twist", "nodes": [[2, 50], [5, 25], [10, -25], [30, -50]]}
+  ]
+}

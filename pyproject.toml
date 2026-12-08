@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fixed-income-risk-research"
+version = "1.0.0"
+description = "Explainable fixed-income pricing, portfolio risk, scenarios, and DV01 hedging"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+charts = ["matplotlib>=3.7,<4"]
+notebook = ["matplotlib>=3.7,<4", "jupyterlab>=4,<5"]
+
+[project.scripts]
+fi-risk = "fixed_income.main:main"
+
+[tool.setuptools.packages.find]
+include = ["fixed_income*"]
+
+[tool.setuptools.package-data]
+fixed_income = ["data/*.csv", "data/*.json"]

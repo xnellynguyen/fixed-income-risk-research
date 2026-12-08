@@ -1,0 +1,5 @@
+name,face_value,coupon_rate,maturity_years,frequency,yield_rate,notional
+Bond A - 2Y,1000,0.035,2,2,0.042,10000000
+Bond B - 5Y,1000,0.040,5,1,0.043,15000000
+Bond C - 10Y,1000,0.045,10,2,0.045,20000000
+Bond D - 30Y,1000,0.050,30,2,0.047,5000000
