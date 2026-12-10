@@ -216,6 +216,6 @@ reported separately in the repository's Actions tab.
 
 ## Documentation and private learning journal
 
-The shared [documentation pipeline](https://github.com/xnellynguyen/docs-resources/blob/main/automation/README.md) maintains this README, configured technical documentation, and the [major-update log](CHANGELOG.md) once daily after source changes. It runs centrally at 00:15 America/New_York; there is no per-repository documentation scheduler.
+The shared [documentation pipeline](https://github.com/xnellynguyen/dev-docs-pipeline/blob/main/README.md) maintains this README, configured technical documentation, and the [major-update log](CHANGELOG.md) once daily after source changes. It runs centrally at 00:15 America/New_York; there is no per-repository documentation scheduler.
 
 Dated study guides and learning chapters, with contents pages and exact code provenance, are kept in the private [learning journal](https://github.com/xnellynguyen/docs-resources/tree/main/fixed-income-risk-research). Source validation results remain in [VALIDATION.md](VALIDATION.md); an automated documentation run does not certify new source test or deployment results.
